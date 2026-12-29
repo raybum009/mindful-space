@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+README.md
+supabase/.temp/
+.supabase/
+node_modules/

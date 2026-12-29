@@ -1,0 +1,7 @@
+project_id = "mindful-space"
+
+[functions.notify-n8n]
+verify_jwt = false
+
+[functions.chat-ai]
+verify_jwt = true

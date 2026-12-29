@@ -1,0 +1,55 @@
+{
+  "name": "Mindful Space - Email Events",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mindful-space-events",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "91869f05-4d19-4ce2-a593-7d34c582b1a1",
+      "name": "Supabase Event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300],
+      "webhookId": "91869f05-4d19-4ce2-a593-7d34c582b1a2"
+    },
+    {
+      "parameters": {
+        "fromEmail": "Mindful Space <no-reply@example.com>",
+        "toEmail": "={{ $json.body.data.recipientEmail }}",
+        "subject": "={{ 'Mindful Space: ' + $json.body.event }}",
+        "emailFormat": "text",
+        "text": "={{ 'Halo ' + ($json.body.data.fullName || 'teman') + ',\\n\\n' + $json.body.event + '\\nWaktu: ' + $json.body.occurredAt + '\\n\\nTopik: ' + ($json.body.data.topic || '-') + '\\nJadwal: ' + ($json.body.data.scheduleDate || '-') + ' ' + ($json.body.data.scheduleTime || '') + '\\nTautan: ' + ($json.body.data.meetingLink || '-') + '\\n\\nMindful Space' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "91869f05-4d19-4ce2-a593-7d34c582b1a3",
+      "name": "Send Notification Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [520, 300]
+    }
+  ],
+  "connections": {
+    "Supabase Event": {
+      "main": [
+        [
+          {
+            "node": "Send Notification Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "91869f05-4d19-4ce2-a593-7d34c582b1a4"
+}
